@@ -97,19 +97,21 @@
                                     <td>{{ $pelanggan->phone }}</td>
                                     <td>
                                         @php
-                                            $filesCount = \App\Models\MultipleUpload::where('ref_table', 'pelanggan')
-                                                ->where('ref_id', $pelanggan->pelanggan_id)
-                                                ->count();
-                                        @endphp
-                                        @if($filesCount > 0)
-                                            <span class="badge bg-success">
-                                                <i class="fas fa-file me-1"></i> {{ $filesCount }} file
-                                            </span>
-                                        @else
-                                            <span class="badge bg-secondary">
-                                                <i class="fas fa-file me-1"></i> 0 file
-                                            </span>
-                                        @endif
+    $files = \App\Models\MultipleUpload::where('ref_table', 'pelanggan')
+        ->where('ref_id', $pelanggan->pelanggan_id)
+        ->get();
+@endphp
+
+@if($files->count() > 0)
+    @foreach($files as $file)
+        <img src="{{ asset($file->file_path) }}" alt="{{ $file->original_name }}" width="50" class="me-1 mb-1 rounded">
+    @endforeach
+@else
+    <span class="badge bg-secondary">
+        <i class="fas fa-file me-1"></i> 0 file
+    </span>
+@endif
+
                                     </td>
                                     <td>
                                         <a href="{{ route('pelanggan.show', $pelanggan->pelanggan_id) }}" class="btn btn-sm btn-info me-1">
