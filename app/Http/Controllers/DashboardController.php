@@ -1,8 +1,8 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
@@ -11,7 +11,10 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        return view('admin.dashboard');
+        if (! Auth::check()) {
+            return redirect()->route('login')->withErrors('Anda harus login terlebih dahulu bre awak.');
+        }
+        return view('   admin.pelanggan.dashboard');
     }
 
     /**

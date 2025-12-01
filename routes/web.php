@@ -1,16 +1,13 @@
 <?php
 
-
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\PegawaiController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\PelangganController;
-use App\Http\Controllers\MultipleUploadController;
+use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\UserController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -38,14 +35,12 @@ Route::get('/home', [HomeController::class, 'index']);
 Route::get('/pegawai', [PegawaiController::class, 'index']);
 Route::post('question/store', [QuestionController::class, 'store'])
     ->name('question.store');
-Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 Route::resource('pelanggan', PelangganController::class);
 
 // route('pelanggan.update', $dataPelanggan->pelanggan_id)
 
-
-Route::resource('user', UserController::class);
-
+Route::group(['middleware' => ['checkrole:admin']], function () {;
+    Route::resource('user', UserController::class);});
 // Routes untuk multiple upload
 Route::post('/multiple-upload', [App\Http\Controllers\MultipleUploadController::class, 'store'])->name('multipleupload.store');
 Route::delete('/multiple-upload/{id}', [App\Http\Controllers\MultipleUploadController::class, 'destroy'])->name('multipleupload.destroy');
@@ -54,3 +49,18 @@ Route::delete('/multiple-upload/{id}', [App\Http\Controllers\MultipleUploadContr
 Route::get('/pelanggan/{id}', [App\Http\Controllers\PelangganController::class, 'show'])->name('pelanggan.show');
 // Route untuk show detail pelanggan (jika belum ada)
 Route::get('/pelanggan/{id}', [PelangganController::class, 'show'])->name('pelanggan.show');
+
+use Illuminate\Support\Facades\Route;
+
+// Halaman form login
+Route::get('/login', [AuthController::class, 'index'])->name('login');
+
+// Proses login
+Route::post('/auth/login', [AuthController::class, 'login'])->name('auth.login');
+
+// Dashboard (contoh)
+Route::get('dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard')
+    ->middleware('checkislogin');
+
+Route::get('auth/login', [AuthController::class, 'logout'])->name('logout');

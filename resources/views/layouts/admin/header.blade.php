@@ -110,8 +110,10 @@
                     <div class="col ps-0 ms-2">
                       <div class="d-flex justify-content-between align-items-center">
                           <div>
-                            <h4 class="h6 mb-0 text-small">Bonnie Green</h4>
+                            @if(Auth::check())
+                            <h4 class="h6 mb-0 text-small">{{Auth::user()->name}}</h4>
                           </div>
+                          @endif
                           <div class="text-end">
                             <small>2 hrs ago</small>
                           </div>
@@ -164,4 +166,3 @@
     </div>
   </div>
 </nav>
-

@@ -79,6 +79,7 @@
                                     <th class="border-0">Last Name</th>
                                     <th class="border-0">Birthday</th>
                                     <th class="border-0">Gender</th>
+                                    <th class="border-0">Role</th>
                                     <th class="border-0">Email</th>
                                     <th class="border-0">Phone</th>
                                     <th class="border-0">Files</th>
@@ -93,6 +94,7 @@
                                     <td>{{ $pelanggan->last_name }}</td>
                                     <td>{{ $pelanggan->birthday }}</td>
                                     <td>{{ $pelanggan->gender }}</td>
+                                    <td>{{ $pelanggan->role }}</td>
                                     <td>{{ $pelanggan->email }}</td>
                                     <td>{{ $pelanggan->phone }}</td>
                                     <td>

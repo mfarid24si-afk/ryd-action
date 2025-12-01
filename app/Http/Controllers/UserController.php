@@ -37,6 +37,7 @@ class UserController extends Controller
         $request->validate([
             'first_name' => 'required',
             'last_name'  => 'required',
+            'role'  => 'required',
             'email'      => 'required|email|unique:users,email',
             'password'   => 'required|min:6',
             'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'

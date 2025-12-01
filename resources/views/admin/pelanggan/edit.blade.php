@@ -102,6 +102,15 @@
                             </div>
 
                             <div class="col-md-6 col-lg-4 mb-3">
+                                <label for="gender" class="form-label">Role <span class="text-danger">*</span></label>
+                                <select class="form-select @error('role') is-invalid @enderror" id="role" name="role" required>
+                                    <option value="SuperAdim">Super Admin</option>
+                                    <option value="Admin">Admin</option>
+                                    <option value="Mitra">Mitra</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4 mb-3">
                                 <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
                                 <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email"
                                     value="{{ old('email', $dataPelanggan->email) }}" placeholder="Masukkan alamat email" required>
